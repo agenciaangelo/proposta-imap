@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta — Materiais Gráficos & Vídeo | Agência Ângelo × IMAP</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --lj: #E8601A;
+    --lj2: #F07A35;
+    --lj3: #C44D0E;
+    --verde: #2A6B3A;
+    --verde2: #3A8A4E;
+    --dark: #0D0F0C;
+    --dark2: #141710;
+    --dark3: #1C2018;
+    --dark4: #242820;
+    --light: #F6F7F2;
+    --light2: #ECEDE7;
+    --light3: #E0E2DA;
+    --texto: #161810;
+    --suave: #636858;
+    --tw: rgba(255,255,255,0.9);
+    --ts: rgba(255,255,255,0.42);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--light);
+    color: var(--texto);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13,15,12,0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 0 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Familjen Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--lj); }
+
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.32);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--lj); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--dark);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 56px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Campo visual de fundo — linhas diagonais sutis */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 60px,
+      rgba(42,107,58,0.03) 60px,
+      rgba(42,107,58,0.03) 61px
+    );
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 700px; height: 700px;
+    background: radial-gradient(ellipse, rgba(232,96,26,0.1) 0%, rgba(42,107,58,0.06) 40%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 960px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-collab {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: up 0.7s 0.1s forwards;
+  }
+
+  .hero-collab span {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .hero-collab .dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--lj);
+  }
+
+  .hero-collab .hl { color: var(--lj); }
+
+  .hero-h1 {
+    font-family: 'Familjen Grotesk', sans-serif;
+    font-size: clamp(42px, 7.5vw, 88px);
+    font-weight: 700;
+    line-height: 0.92;
+    color: white;
+    margin-bottom: 30px;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: up 0.7s 0.25s forwards;
+  }
+
+  .hero-h1 .sm {
+    display: block;
+    font-size: 0.38em;
+    font-weight: 400;
+    font-style: italic;
+    color: rgba(255,255,255,0.28);
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .hero-h1 .acc { color: var(--lj2); }
+  .hero-h1 .gr  { color: rgba(255,255,255,0.55); }
+
+  .hero-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ts);
+    max-width: 460px;
+    line-height: 1.85;
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: up 0.7s 0.4s forwards;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: up 0.7s 0.52s forwards;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    color: rgba(255,255,255,0.52);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 40px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 0;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 30px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: up 0.7s 0.64s forwards;
+  }
+
+  .hm {
+    padding-right: 36px;
+    margin-right: 36px;
+    border-right: 1px solid rgba(255,255,255,0.07);
+  }
+  .hm:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+
+  .hm label {
+    display: block;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.22);
+    margin-bottom: 4px;
+  }
+  .hm span { font-size: 14px; color: var(--tw); font-weight: 400; }
+
+  @keyframes up {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── LAYOUT ── */
+  .sec { padding: 88px 56px; }
+  .sec-inner { max-width: 960px; margin: 0 auto; }
+  .sec-dark { background: var(--dark2); }
+  .sec-mid  { background: var(--light2); }
+  .divisor  { border: none; border-top: 1px solid var(--light3); }
+
+  /* ── HEADER ── */
+  .sh {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 44px;
+  }
+
+  .sh-n {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--lj);
+    background: rgba(232,96,26,0.07);
+    border: 1px solid rgba(232,96,26,0.18);
+    padding: 4px 10px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .sh-t {
+    font-family: 'Familjen Grotesk', sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--texto);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .sec-dark .sh-t { color: white; }
+  .sec-dark .sh-n { background: rgba(232,96,26,0.14); border-color: rgba(232,96,26,0.3); }
+
+  /* ── CONTEXTO ── */
+  .ctx-p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--suave);
+    max-width: 660px;
+    line-height: 1.85;
+    margin-bottom: 18px;
+  }
+
+  .destaque {
+    border-left: 3px solid var(--lj);
+    padding: 16px 22px;
+    margin: 28px 0;
+    background: rgba(232,96,26,0.04);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .destaque p {
+    font-size: 16px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--texto);
+    line-height: 1.55;
+  }
+
+  /* ── ENTREGÁVEIS ── */
+  .entre-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .entre-card {
+    background: white;
+    border: 1px solid var(--light3);
+    border-radius: 12px;
+    padding: 28px 24px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .entre-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.08); }
+
+  .entre-num {
+    font-family: 'Familjen Grotesk', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--lj);
+    opacity: 0.25;
+    line-height: 1;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+
+  .entre-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .entre-card h4 {
+    font-family: 'Familjen Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--texto);
+    margin-bottom: 8px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .entre-card p {
+    font-size: 13px;
+    color: var(--suave);
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .entre-detalhe {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--lj);
+    background: rgba(232,96,26,0.07);
+    border: 1px solid rgba(232,96,26,0.15);
+    padding: 5px 12px;
+    border-radius: 20px;
+    align-self: flex-start;
+  }
+
+  /* ── INVESTIMENTO ── */
+  .inv-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .inv-card {
+    background: var(--dark3);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .inv-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--lj3), var(--lj2));
+  }
+
+  .inv-plano {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--lj);
+    margin-bottom: 10px;
+  }
+
+  .inv-nome {
+    font-family: 'Familjen Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.2;
+    margin-bottom: 28px;
+    letter-spacing: -0.01em;
+  }
+
+  .inv-valor {
+    font-family: 'Familjen Grotesk', sans-serif;
+    font-size: 66px;
+    font-weight: 700;
+    color: white;
+    line-height: 1;
+    margin-bottom: 4px;
+    letter-spacing: -0.03em;
+  }
+
+  .inv-valor sup {
+    font-size: 24px;
+    vertical-align: super;
+    color: var(--lj);
+    margin-right: 3px;
+    font-weight: 500;
+  }
+
+  .inv-ciclo {
+    font-size: 12px;
+    color: var(--ts);
+    margin-bottom: 32px;
+  }
+
+  .inv-ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-bottom: 32px;
+  }
+
+  .inv-ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.52);
+    line-height: 1.5;
+  }
+
+  .inv-ul li::before {
+    content: '✓';
+    color: var(--lj);
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .inv-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(232,96,26,0.1);
+    border: 1px solid rgba(232,96,26,0.3);
+    color: var(--lj2);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .inv-cta:hover { background: rgba(232,96,26,0.2); border-color: rgba(232,96,26,0.5); }
+
+  /* Coluna direita */
+  .pgto-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pgto-card {
+    background: var(--dark4);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 26px 28px;
+  }
+
+  .pgto-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lj);
+    margin-bottom: 10px;
+  }
+
+  .pgto-h {
+    font-family: 'Familjen Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .pgto-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pgto-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .pgto-n {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(232,96,26,0.1);
+    border: 1px solid rgba(232,96,26,0.25);
+    color: var(--lj);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .pgto-step p {
+    font-size: 12.5px;
+    color: var(--ts);
+    line-height: 1.65;
+  }
+  .pgto-step p strong { color: var(--tw); font-weight: 600; }
+
+  .prazo-card {
+    background: rgba(42,107,58,0.1);
+    border: 1px solid rgba(42,107,58,0.2);
+    border-radius: 12px;
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .prazo-icon { font-size: 26px; flex-shrink: 0; }
+
+  .prazo-txt label {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 3px;
+  }
+
+  .prazo-txt span {
+    font-family: 'Familjen Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .prazo-txt p {
+    font-size: 12px;
+    color: var(--ts);
+    margin-top: 2px;
+    line-height: 1.5;
+  }
+
+  /* ── NOTA ── */
+  .nota {
+    margin-top: 20px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: var(--ts);
+    line-height: 1.7;
+  }
+
+  /* ── CTA FINAL ── */
+  .cta-sec {
+    background: var(--dark);
+    padding: 96px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-sec::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 60px,
+      rgba(42,107,58,0.03) 60px,
+      rgba(42,107,58,0.03) 61px
+    );
+  }
+
+  .cta-sec::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; right: -80px;
+    width: 650px; height: 550px;
+    background: radial-gradient(ellipse, rgba(232,96,26,0.13) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .cta-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .cta-h {
+    font-family: 'Familjen Grotesk', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  .cta-h em { font-style: italic; font-weight: 400; color: var(--lj2); }
+
+  .cta-p {
+    font-size: 14.5px;
+    font-weight: 300;
+    color: var(--ts);
+    line-height: 1.8;
+    max-width: 460px;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--lj);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 16px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .cta-btn:hover { background: var(--lj2); transform: translateY(-2px); }
+
+  /* ── RODAPÉ ── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 34px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .ft-logo {
+    font-family: 'Familjen Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+  }
+  .ft-logo span { color: var(--lj); }
+
+  .ft-info {
+    font-size: 12px;
+    color: rgba(255,255,255,0.26);
+    text-align: right;
+    line-height: 1.9;
+  }
+
+  /* ── RESPONSIVO ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero, .sec, .cta-sec { padding: 80px 24px 60px; }
+    .hero { padding-top: 100px; }
+    .entre-grid, .inv-layout { grid-template-columns: 1fr; }
+    .cta-inner { grid-template-columns: 1fr; gap: 28px; }
+    .hero-meta { gap: 20px; }
+    .hm { border-right: none; margin-right: 0; padding-right: 0; }
+    footer { padding: 28px 24px; }
+    .ft-info { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><span>Agência</span> Ângelo</a>
+  <ul class="nav-links">
+    <li><a href="#entregaveis">Entregáveis</a></li>
+    <li><a href="#investimento">Investimento</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-collab">
+      <span>Agência Ângelo</span>
+      <div class="dot"></div>
+      <span class="hl">IMAP Calcário</span>
+    </div>
+    <h1 class="hero-h1">
+      <span class="sm">Proposta de</span>
+      MATERIAIS<br>
+      <span class="gr">PARA O</span> <span class="acc">EVENTO</span>
+    </h1>
+    <p class="hero-sub">Arte para lona, vídeo de resumo e folder — materiais completos para a participação da IMAP no Dia de Campo Cana de Açúcar.</p>
+
+    <div class="hero-tags">
+      <div class="tag">🖼️ Arte para Lona Tensionada</div>
+      <div class="tag">🎬 Vídeo Resumo · até 90 seg</div>
+      <div class="tag">📄 Folder · até 4 páginas</div>
+    </div>
+
+    <div class="hero-meta">
+      <div class="hm"><label>Preparado para</label><span>Suzana — IMAP</span></div>
+      <div class="hm"><label>Preparado por</label><span>Adson Ângelo</span></div>
+      <div class="hm"><label>Data</label><span>Junho de 2026</span></div>
+      <div class="hm"><label>Validade</label><span>15 dias</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTEXTO -->
+<section class="sec">
+  <div class="sec-inner">
+    <div class="sh"><span class="sh-n">01</span><h2 class="sh-t">Contexto</h2></div>
+    <p class="ctx-p">A IMAP — Indústria e Comércio de Calcário — com 30 anos de atuação no campo, estará presente no <strong>Dia de Campo Cana de Açúcar</strong>, evento que reúne produtores e profissionais do setor agrícola em torno de conhecimento, tecnologia e produtividade.</p>
+    <p class="ctx-p">Para marcar presença com profissionalismo e reforçar a identidade da marca nesse momento estratégico, a proposta inclui três materiais que atuam juntos: uma lona de impacto visual no evento, um folder para apresentar os produtos e um vídeo de resumo para ampliar o alcance nas redes sociais após o evento.</p>
+    <div class="destaque">
+      <p>"Quem dá valor à terra que tem, usa Calcário IMAP."</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divisor">
+
+<!-- ENTREGÁVEIS -->
+<section id="entregaveis" class="sec sec-mid">
+  <div class="sec-inner">
+    <div class="sh"><span class="sh-n">02</span><h2 class="sh-t">O que será entregue</h2></div>
+    <div class="entre-grid">
+
+      <div class="entre-card">
+        <span class="entre-icon">🖼️</span>
+        <h4>Arte para Lona Tensionada</h4>
+        <p>Design gráfico completo para lona tensionada no formato <strong>2 × 2,5 metros</strong> — criado para impactar no espaço do evento, com identidade visual da IMAP e informações estratégicas da marca.</p>
+        <div class="entre-detalhe">2 × 2,5 metros</div>
+      </div>
+
+      <div class="entre-card">
+        <span class="entre-icon">🎬</span>
+        <h4>Vídeo Resumo do Evento</h4>
+        <p>Edição de vídeo com os materiais enviados por Suzana — sem inteligência artificial — com duração de até 90 segundos, formatado para publicação no Instagram. Ideal para registrar e divulgar a participação da IMAP no evento.</p>
+        <div class="entre-detalhe">até 90 segundos</div>
+      </div>
+
+      <div class="entre-card">
+        <span class="entre-icon">📄</span>
+        <h4>Folder Institucional</h4>
+        <p>Criação de folder com até <strong>4 páginas</strong>, apresentando os produtos e diferenciais da IMAP — material de apoio para distribuição durante o evento e uso comercial da equipe.</p>
+        <div class="entre-detalhe">até 4 páginas</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INVESTIMENTO -->
+<section id="investimento" class="sec sec-dark">
+  <div class="sec-inner">
+    <div class="sh"><span class="sh-n">03</span><h2 class="sh-t">Investimento</h2></div>
+    <div class="inv-layout">
+
+      <div class="inv-card">
+        <div class="inv-plano">Pacote Completo — 3 materiais</div>
+        <div class="inv-nome">Arte para Lona + Vídeo<br>Resumo + Folder</div>
+        <div class="inv-valor"><sup>R$</sup>370</div>
+        <div class="inv-ciclo">pagamento único · prazo a combinar</div>
+        <ul class="inv-ul">
+          <li>Arte para lona tensionada 2 × 2,5 m</li>
+          <li>Vídeo resumo do evento (até 90 seg) — para Instagram</li>
+          <li>Folder institucional com até 4 páginas</li>
+          <li>Arquivos finais em alta resolução para impressão</li>
+          <li>Vídeo pronto para publicação no Instagram</li>
+        </ul>
+        <a href="https://wa.me/5584991236489?text=Ol%C3%A1%2C+Adson%21+Quero+seguir+com+a+proposta+de+materiais+para+o+evento+da+IMAP+%28R%24+370%2C00%29." target="_blank" class="inv-cta">
+          💬 Quero começar
+        </a>
+      </div>
+
+      <div class="pgto-stack">
+        <div class="pgto-card">
+          <div class="pgto-label">Forma de pagamento</div>
+          <div class="pgto-h">50% + 50%</div>
+          <div class="pgto-steps">
+            <div class="pgto-step">
+              <div class="pgto-n">1</div>
+              <p><strong>50% para iniciar</strong> — R$ 185,00 antes de começarmos a produção dos materiais.</p>
+            </div>
+            <div class="pgto-step">
+              <div class="pgto-n">2</div>
+              <p><strong>50% na aprovação</strong> — R$ 185,00 após você aprovar todos os materiais entregues.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="prazo-card">
+          <div class="prazo-icon">📅</div>
+          <div class="prazo-txt">
+            <label>Prazo de entrega</label>
+            <span>A combinar</span>
+            <p>Definido conforme a data do evento e a disponibilidade dos materiais de vídeo.</p>
+          </div>
+        </div>
+
+        <div class="nota">
+          💡 Para o vídeo de resumo, Suzana deve enviar os materiais gravados (fotos e vídeos do evento) para que a edição seja realizada. O prazo de entrega do vídeo começa a contar a partir do recebimento do material.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-sec">
+  <div class="cta-inner">
+    <div>
+      <h2 class="cta-h">Pronta para a IMAP brilhar<br><em>no Dia de Campo?</em></h2>
+      <p class="cta-p">Me chame no WhatsApp para confirmar os detalhes e já iniciamos a produção dos materiais.</p>
+    </div>
+    <a href="https://wa.me/5584991236489?text=Ol%C3%A1%2C+Adson%21+Tenho+interesse+na+proposta+de+materiais+para+o+evento+da+IMAP." target="_blank" class="cta-btn">
+      💬 Falar pelo WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer>
+  <div class="ft-logo"><span>Agência</span> Ângelo</div>
+  <div class="ft-info">
+    Adson Ângelo · contato@agenciaangelo.com.br<br>
+    Proposta válida por 15 dias · Junho 2026
+  </div>
+</footer>
+
+</body>
+</html>
+
